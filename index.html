@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Literacy Training | Understand the Future of AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="ai-icon">🤖</span>
+                <span>AI Literacy</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#modules">Learn</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Master AI Literacy">Master AI Literacy</h1>
+            <p class="hero-subtitle">Unlock the power of understanding Artificial Intelligence</p>
+            <button class="cta-button" onclick="scrollToModules()">Start Learning</button>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Modules Section -->
+    <section id="modules" class="modules">
+        <h2 class="section-title">Interactive Learning Modules</h2>
+        <div class="modules-grid">
+            <!-- Module 1: What is AI? -->
+            <div class="module-card" data-module="1">
+                <div class="module-icon">🧠</div>
+                <h3>What is AI?</h3>
+                <p>Discover the fundamentals of Artificial Intelligence</p>
+                <button class="module-button" onclick="openModule(1)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-1"></div>
+                </div>
+            </div>
+
+            <!-- Module 2: How AI Learns -->
+            <div class="module-card" data-module="2">
+                <div class="module-icon">📊</div>
+                <h3>How AI Learns</h3>
+                <p>Understand machine learning and training</p>
+                <button class="module-button" onclick="openModule(2)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-2"></div>
+                </div>
+            </div>
+
+            <!-- Module 3: AI in Daily Life -->
+            <div class="module-card" data-module="3">
+                <div class="module-icon">🌐</div>
+                <h3>AI in Daily Life</h3>
+                <p>See how AI impacts your everyday world</p>
+                <button class="module-button" onclick="openModule(3)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-3"></div>
+                </div>
+            </div>
+
+            <!-- Module 4: AI Ethics -->
+            <div class="module-card" data-module="4">
+                <div class="module-icon">⚖️</div>
+                <h3>AI Ethics & Bias</h3>
+                <p>Learn about responsible AI use</p>
+                <button class="module-button" onclick="openModule(4)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-4"></div>
+                </div>
+            </div>
+
+            <!-- Module 5: Future of AI -->
+            <div class="module-card" data-module="5">
+                <div class="module-icon">🚀</div>
+                <h3>Future of AI</h3>
+                <p>Explore emerging AI technologies</p>
+                <button class="module-button" onclick="openModule(5)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-5"></div>
+                </div>
+            </div>
+
+            <!-- Module 6: Critical Thinking -->
+            <div class="module-card" data-module="6">
+                <div class="module-icon">🔍</div>
+                <h3>Critical AI Thinking</h3>
+                <p>Evaluate AI information critically</p>
+                <button class="module-button" onclick="openModule(6)">Explore</button>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Module Content Modal -->
+    <div id="moduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModule()">&times;</span>
+            <div id="moduleContent"></div>
+            <div class="modal-navigation">
+                <button class="nav-btn" id="prevBtn" onclick="previousSlide()">← Previous</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next →</button>
+                <button class="nav-btn complete-btn" id="completeBtn" onclick="completeModule()" style="display:none;">Complete Module ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <h2 class="section-title">Test Your Knowledge</h2>
+        <div class="quiz-container">
+            <div id="quizContent">
+                <div class="quiz-intro">
+                    <h3>AI Literacy Quiz</h3>
+                    <p>Challenge yourself with interactive questions!</p>
+                    <button class="cta-button" onclick="startQuiz()">Start Quiz</button>
+                </div>
+            </div>
+            <div id="quizResults" style="display:none;">
+                <h3>Quiz Results</h3>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scorePercentage">0%</span>
+                    </div>
+                    <p id="scoreMessage"></p>
+                </div>
+                <button class="cta-button" onclick="restartQuiz()">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+        <h2 class="section-title">Additional Resources</h2>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <h3>📚 Reading List</h3>
+                <ul>
+                    <li>AI for Beginners</li>
+                    <li>Ethics in AI</li>
+                    <li>Machine Learning Basics</li>
+                </ul>
+            </div>
+            <div class="resource-card">
+                <h3>🎥 Video Tutorials</h3>
+                <ul>
+                    <li>Introduction to Neural Networks</li>
+                    <li>AI in Society</li>
+                    <li>Building with AI</li>
+                </ul>
+            </div>
+            <div class="resource-card">
+                <h3>🔗 External Links</h3>
+                <ul>
+                    <li>AI Safety Resources</li>
+                    <li>Open Source AI Tools</li>
+                    <li>AI Research Papers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 AI Literacy Training. Empowering students to understand AI.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
